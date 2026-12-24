@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 Personal OS — Deen &amp; Dunya</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0d0f0d',
+            surface: '#171a16',
+            surfaceHover: '#1f241e',
+            olive: '#3a4538',
+            oliveLight: '#52634f',
+            amberOak: '#c49a6c',
+            amberMuted: '#9e7a52',
+            parchment: '#e8e4dc',
+            mutedText: '#949990'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+            serif: ['Georgia', 'Cambria', 'Times New Roman', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      background-color: #0d0f0d;
+      color: #e8e4dc;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+    /* Custom scrollbar for a clean dark aesthetic */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0d0f0d; }
+    ::-webkit-scrollbar-thumb { background: #3a4538; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #52634f; }
+
+    /* Smooth range slider styling */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: #232821;
+      height: 6px;
+      border-radius: 999px;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #c49a6c;
+      cursor: pointer;
+      border: 2px solid #0d0f0d;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #c49a6c;
+      cursor: pointer;
+      border: 2px solid #0d0f0d;
+    }
+
+    /* Subtle fade-in for tab switching */
+    .fade-in {
+      animation: fadeIn 0.22s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Custom checkbox */
+    .custom-check {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 1.15rem;
+      height: 1.15rem;
+      min-width: 1.15rem;
+      border: 1.5px solid #52634f;
+      border-radius: 0.3rem;
+      background-color: #111410;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+    .custom-check:checked {
+      background-color: #c49a6c;
+      border-color: #c49a6c;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 16 16' fill='%230d0f0d' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z'/%3E%3C/svg%3E");
+      background-size: 100% 100%;
+    }
+    .custom-check.olive-check:checked {
+      background-color: #52634f;
+      border-color: #6b8067;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 16 16' fill='%23e8e4dc' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z'/%3E%3C/svg%3E");
+    }
+
+    /* Circular progress ring transitions */
+    .ring-circle {
+      transition: stroke-dashoffset 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Rotating Naseeha (Scholarly Reminder) Bar -->
+  <div class="bg-[#121611] border-b border-olive/70 px-4 py-2.5 text-center relative">
+    <div class="max-w-6xl mx-auto flex items-center justify-between gap-3">
+      <span class="hidden sm:inline-flex items-center gap-1.5 text-[11px] uppercase tracking-widest text-amberOak font-semibold shrink-0">
+        <span class="w-1.5 h-1.5 rounded-full bg-amberOak"></span> Naseeha
+      </span>
+      <p id="naseeha-text" class="text-xs sm:text-sm font-serif italic text-parchment/90 leading-snug mx-auto"></p>
+      <button id="next-naseeha-btn" title="Next reminder" class="text-xs text-mutedText hover:text-amberOak transition px-2 py-1 rounded border border-olive/50 hover:border-amberOak/50 shrink-0">
+        Next
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Header -->
+  <header class="bg-obsidian/95 sticky top-0 z-30 border-b border-olive/60 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <div>
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <h1 class="text-xl sm:text-2xl font-semibold tracking-tight text-parchment">
+            2027 Operating System
+          </h1>
+          <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-olive/40 border border-olive text-amberOak font-medium">
+            Deen &amp; Dunya
+          </span>
+          <span id="ramadan-badge" class="hidden text-[11px] px-2.5 py-0.5 rounded-full bg-amberOak/20 border border-amberOak/60 text-amberOak font-medium">
+            Ramadan Mode Active
+          </span>
+        </div>
+        <p class="text-xs text-mutedText mt-1 flex items-center gap-2 flex-wrap">
+          <span>Dolak / Prishtina, Kosovo</span>
+          <span class="text-olive">•</span>
+          <span id="live-date-label">Loading date...</span>
+        </p>
+      </div>
+
+      <!-- Quick Action Controls -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <button id="jumuah-toggle-btn" class="text-xs px-3 py-2 rounded-lg bg-surface border border-olive hover:border-amberOak/60 text-parchment transition flex items-center gap-1.5">
+          <span>&#9770;</span> Jumu'ah Sunnahs
+        </button>
+        <div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface border border-olive/80">
+          <span class="text-[11px] uppercase tracking-wider text-mutedText">Streak</span>
+          <span id="header-streak" class="text-sm font-bold text-amberOak">0d</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="max-w-6xl mx-auto px-4 sm:px-6 flex items-center gap-1 overflow-x-auto pb-2 -mb-px">
+      <button data-tab="today" class="tab-btn px-4 py-2 text-sm font-medium rounded-t-lg border-b-2 transition whitespace-nowrap">
+        Today
+      </button>
+      <button data-tab="islamic" class="tab-btn px-4 py-2 text-sm font-medium rounded-t-lg border-b-2 transition whitespace-nowrap">
+        2027 Islamic Calendar
+      </button>
+      <button data-tab="anchors" class="tab-btn px-4 py-2 text-sm font-medium rounded-t-lg border-b-2 transition whitespace-nowrap">
+        Monthly Anchors
+      </button>
+      <button data-tab="muhasabah" class="tab-btn px-4 py-2 text-sm font-medium rounded-t-lg border-b-2 transition whitespace-nowrap">
+        Weekly Muhasabah
+      </button>
+    </nav>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 flex-1">
+
+    <!-- ==================== TAB 1: TODAY ==================== -->
+    <section id="tab-today" class="tab-panel fade-in space-y-6">
+
+      <!-- Completion Rings & Summary Bar -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <!-- Deen Ring -->
+        <div class="bg-surface border border-olive rounded-xl p-5 flex items-center gap-5">
+          <div class="relative w-20 h-20 shrink-0">
+            <svg class="w-20 h-20" viewBox="0 0 80 80">
+              <circle cx="40" cy="40" r="34" fill="none" stroke="#252c24" stroke-width="7"></circle>
+              <circle id="deen-ring" class="ring-circle" cx="40" cy="40" r="34" fill="none" stroke="#c49a6c" stroke-width="7" stroke-linecap="round" stroke-dasharray="213.628" stroke-dashoffset="213.628"></circle>
+            </svg>
+            <div class="absolute inset-0 flex items-center justify-center">
+              <span id="deen-pct" class="text-base font-bold text-amberOak">0%</span>
+            </div>
+          </div>
+          <div>
+            <p class="text-[11px] uppercase tracking-widest text-amberOak font-semibold">Spiritual Floor</p>
+            <h2 class="text-lg font-semibold text-parchment">Deen &amp; Salah</h2>
+            <p id="deen-count" class="text-xs text-mutedText mt-0.5">0 / 0 completed</p>
+          </div>
+        </div>
+
+        <!-- Dunya Ring -->
+        <div class="bg-surface border border-olive rounded-xl p-5 flex items-center gap-5">
+          <div class="relative w-20 h-20 shrink-0">
+            <svg class="w-20 h-20" viewBox="0 0 80 80">
+              <circle cx="40" cy="40" r="34" fill="none" stroke="#252c24" stroke-width="7"></circle>
+              <circle id="dunya-ring" class="ring-circle" cx="40" cy="40" r="34" fill="none" stroke="#6b8266" stroke-width="7" stroke-linecap="round" stroke-dasharray="213.628" stroke-dashoffset="213.628"></circle>
+            </svg>
+            <div class="absolute inset-0 flex items-center justify-center">
+              <span id="dunya-pct" class="text-base font-bold text-parchment">0%</span>
+            </div>
+          </div>
+          <div>
+            <p class="text-[11px] uppercase tracking-widest text-[#8ba386] font-semibold">Discipline Floor</p>
+            <h2 class="text-lg font-semibold text-parchment">Dunya &amp; Craft</h2>
+            <p id="dunya-count" class="text-xs text-mutedText mt-0.5">0 / 0 completed</p>
+          </div>
+        </div>
+
+        <!-- Streak & Date Status -->
+        <div class="bg-surface border border-olive rounded-xl p-5 flex flex-col justify-between">
+          <div class="flex items-start justify-between">
+            <div>
+              <p class="text-[11px] uppercase tracking-widest text-mutedText font-semibold">Consistency</p>
+              <h2 class="text-lg font-semibold text-parchment mt-0.5">Daily Streak</h2>
+            </div>
+            <span id="card-streak" class="text-2xl font-bold text-amberOak">0 days</span>
+          </div>
+          <p class="text-xs text-mutedText mt-2 leading-relaxed">
+            "The most beloved deeds to Allah are those done consistently, even if small." Complete 5 prayers + core floor to lock in today.
+          </p>
+          <div class="flex items-center justify-between mt-3 pt-3 border-t border-olive/50">
+            <button id="complete-day-btn" class="text-xs px-3 py-1.5 rounded-md bg-amberOak/15 border border-amberOak/50 text-amberOak hover:bg-amberOak/25 transition font-medium">
+              Log Day to Streak
+            </button>
+            <button id="reset-today-btn" class="text-xs text-mutedText hover:text-parchment transition">
+              Reset Today
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Two-Column Workspace: Deen (Left) | Dunya (Right) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <!-- DEEN COLUMN (7 cols) -->
+        <div class="lg:col-span-7 space-y-5">
+
+          <!-- 5 Daily Prayers (The Spine) -->
+          <div class="bg-surface border border-olive rounded-xl overflow-hidden">
+            <div class="px-5 py-4 border-b border-olive/60 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 bg-[#141713]">
+              <div>
+                <h3 class="text-base font-semibold text-parchment flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-amberOak"></span>
+                  The 5 Daily Prayers (Salah)
+                </h3>
+                <p class="text-xs text-mutedText mt-0.5">Prishtina / Dolak seasonal rhythm — adjust times locally as BIK calendar shifts.</p>
+              </div>
+              <select id="season-select" class="text-xs bg-obsidian border border-olive rounded-md px-2.5 py-1.5 text-parchment focus:outline-none focus:border-amberOak">
+                <option value="winter">Winter (Dec–Feb)</option>
+                <option value="spring">Spring (Mar–May)</option>
+                <option value="summer">Summer (Jun–Aug)</option>
+                <option value="autumn">Autumn (Sep–Nov)</option>
+              </select>
+            </div>
+            <div id="prayers-list" class="divide-y divide-olive/40"></div>
+          </div>
+
+          <!-- Daily Ibadah Extras -->
+          <div class="bg-surface border border-olive rounded-xl p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base font-semibold text-parchment">Daily Worship (Ibadah) Extras</h3>
+              <span class="text-[11px] text-amberOak uppercase tracking-wider font-medium">Steady Rhythm</span>
+            </div>
+
+            <!-- Quran Tracker -->
+            <div class="bg-obsidian/70 border border-olive/60 rounded-lg p-4 space-y-3">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                <div>
+                  <p class="text-sm font-medium text-parchment">Quran Reading Tracker</p>
+                  <p class="text-xs text-mutedText">Daily target &amp; page progress (1 Juz ≈ 20 pages)</p>
+                </div>
+                <select id="quran-goal-select" class="text-xs bg-surface border border-olive rounded-md px-2.5 py-1 text-parchment focus:outline-none focus:border-amberOak">
+                  <option value="2">Goal: 2 pages / day</option>
+                  <option value="4">Goal: 4 pages / day</option>
+                  <option value="10">Goal: 10 pages / day</option>
+                  <option value="20">Goal: 1 Juz (20 pages) / day</option>
+                </select>
+              </div>
+              <div class="flex items-center gap-3 flex-wrap">
+                <div class="flex items-center gap-2">
+                  <button id="quran-minus" class="w-8 h-8 rounded-md bg-surface border border-olive hover:border-amberOak text-parchment font-bold transition">-</button>
+                  <input id="quran-pages-input" type="number" min="0" max="604" class="w-16 text-center bg-surface border border-olive rounded-md py-1 text-sm font-semibold text-amberOak focus:outline-none focus:border-amberOak" />
+                  <button id="quran-plus" class="w-8 h-8 rounded-md bg-surface border border-olive hover:border-amberOak text-parchment font-bold transition">+</button>
+                </div>
+                <span class="text-xs text-mutedText">pages read today</span>
+                <span id="quran-status-badge" class="ml-auto text-[11px] px-2.5 py-0.5 rounded-full border border-olive text-mutedText">In Progress</span>
+              </div>
+              <div class="w-full bg-[#222820] h-1.5 rounded-full overflow-hidden">
+                <div id="quran-progress-bar" class="h-full bg-amberOak transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <!-- Adhkar & Night Muhasabah -->
+            <div id="ibadah-extras-list" class="space-y-2.5"></div>
+          </div>
+        </div>
+
+        <!-- DUNYA COLUMN (5 cols) -->
+        <div class="lg:col-span-5 space-y-5">
+          <div class="bg-surface border border-olive rounded-xl overflow-hidden">
+            <div class="px-5 py-4 border-b border-olive/60 bg-[#141713] flex items-center justify-between">
+              <div>
+                <h3 class="text-base font-semibold text-parchment flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-[#6b8266]"></span>
+                  Worldly Discipline (Dunya Floor)
+                </h3>
+                <p class="text-xs text-mutedText mt-0.5">Ihsan (excellence) in work, body, and craft.</p>
+              </div>
+            </div>
+            <div id="dunya-list" class="divide-y divide-olive/40"></div>
+          </div>
+
+          <!-- Scholar's Note Card -->
+          <div class="bg-[#141713] border border-olive/70 rounded-xl p-5">
+            <p class="text-[11px] uppercase tracking-widest text-amberOak font-semibold mb-1.5">Scholar's Principle</p>
+            <p class="text-xs text-parchment/85 leading-relaxed font-serif">
+              "Do not let your worldly ambition (work, CCNP labs, strength) push your Salah to the margins. Anchor the day between the five prayers, and you will find <em>barakah</em> (blessing) in your hours that hurried men never taste."
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: 2027 ISLAMIC CALENDAR ==================== -->
+    <section id="tab-islamic" class="tab-panel hidden fade-in space-y-6">
+
+      <!-- Disclaimer & Ramadan Mode Switch -->
+      <div class="bg-surface border border-olive rounded-xl p-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <h2 class="text-lg font-semibold text-parchment">2027 Islamic Calendar &amp; Milestones</h2>
+          <p class="text-xs text-mutedText mt-1">
+            All 2027 (1448–1449 AH) dates are <strong class="text-parchment/90">approximate estimates</strong> pending local moon sighting &amp; official BIK (Bashkësia Islame e Kosovës) confirmation.
+          </p>
+        </div>
+        <label class="flex items-center gap-3 cursor-pointer bg-obsidian border border-amberOak/40 rounded-lg px-4 py-2.5 shrink-0">
+          <input id="ramadan-mode-toggle" type="checkbox" class="custom-check" />
+          <div>
+            <p class="text-sm font-medium text-amberOak">Ramadan Mode</p>
+            <p class="text-[11px] text-mutedText">Show daily Ramadan checklist</p>
+          </div>
+        </label>
+      </div>
+
+      <!-- Dedicated Ramadan Mode Panel -->
+      <div id="ramadan-panel" class="hidden bg-[#151813] border border-amberOak/60 rounded-xl p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-olive/60 pb-3">
+          <div>
+            <span class="text-[11px] uppercase tracking-widest text-amberOak font-semibold">Ramadan 1448 AH Companion</span>
+            <h3 class="text-base font-semibold text-parchment mt-0.5">Daily Ramadan Essentials &amp; Khatm Tracker</h3>
+          </div>
+          <div class="flex items-center gap-2 text-xs">
+            <span class="text-mutedText">Khatm (Juz):</span>
+            <button id="juz-minus" class="w-7 h-7 rounded bg-surface border border-olive text-parchment">-</button>
+            <span id="khatm-juz-display" class="font-bold text-amberOak w-12 text-center">0 / 30</span>
+            <button id="juz-plus" class="w-7 h-7 rounded bg-surface border border-olive text-parchment">+</button>
+          </div>
+        </div>
+        <div id="ramadan-checklist" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        <div class="bg-obsidian/70 border border-olive/50 rounded-lg p-3.5 text-xs text-mutedText leading-relaxed">
+          <strong class="text-amberOak">Scholarly Adjustment for Training &amp; Study:</strong>
+          During Ramadan, shift T-Max Protocol to <em>maintenance intensity</em> (train lightly before Iftar or 1.5–2 hours after Iftar with full hydration). Place your CCNP ENCOR EVE-NG labs after Fajr or after Taraweeh when the mind is quiet and free of distraction.
+        </div>
+      </div>
+
+      <!-- Milestones Timeline Grid -->
+      <div id="islamic-events-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- ==================== TAB 3: BIG MONTHLY ANCHORS ==================== -->
+    <section id="tab-anchors" class="tab-panel hidden fade-in space-y-6">
+
+      <!-- Month Selector Header -->
+      <div class="bg-surface border border-olive rounded-xl p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <h2 class="text-lg font-semibold text-parchment">Big Monthly Anchors — 2027 Roadmap</h2>
+          <p class="text-xs text-mutedText mt-0.5">Focus on 5 balanced lanes. Adjust sliders as you execute each week.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <label for="month-select" class="text-xs text-mutedText uppercase tracking-wider">Month:</label>
+          <select id="month-select" class="bg-obsidian border border-olive rounded-lg px-3 py-2 text-sm text-amberOak font-medium focus:outline-none focus:border-amberOak"></select>
+        </div>
+      </div>
+
+      <!-- 5 Lanes Grid -->
+      <div id="anchors-lanes-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- ==================== TAB 4: WEEKLY MUHASABAH ==================== -->
+    <section id="tab-muhasabah" class="tab-panel hidden fade-in space-y-6">
+
+      <!-- 7-Day Consistency Grid -->
+      <div class="bg-surface border border-olive rounded-xl overflow-hidden">
+        <div class="px-5 py-4 border-b border-olive/60 bg-[#141713] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h2 class="text-lg font-semibold text-parchment">Weekly Habit Grid</h2>
+            <p class="text-xs text-mutedText mt-0.5">Click any cell to toggle completion for the current week (Mon–Sun).</p>
+          </div>
+          <button id="clear-week-btn" class="text-xs px-3 py-1.5 rounded-md border border-olive text-mutedText hover:text-parchment hover:border-amberOak/60 transition self-start sm:self-auto">
+            Clear Week Grid
+          </button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[560px]">
+            <thead>
+              <tr class="border-b border-olive/60 text-xs uppercase tracking-wider text-mutedText bg-obsidian/50">
+                <th class="py-3 px-4 font-semibold">Core Anchor</th>
+                <th class="py-3 px-2 text-center">Mon</th>
+                <th class="py-3 px-2 text-center">Tue</th>
+                <th class="py-3 px-2 text-center">Wed</th>
+                <th class="py-3 px-2 text-center">Thu</th>
+                <th class="py-3 px-2 text-center text-amberOak">Fri</th>
+                <th class="py-3 px-2 text-center">Sat</th>
+                <th class="py-3 px-2 text-center">Sun</th>
+                <th class="py-3 px-4 text-right">Score</th>
+              </tr>
+            </thead>
+            <tbody id="weekly-grid-body" class="divide-y divide-olive/40 text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Weekly Reflection / Muhasabah Box -->
+      <div class="bg-surface border border-olive rounded-xl p-5 space-y-4">
+        <div class="flex items-center justify-between border-b border-olive/50 pb-3">
+          <div>
+            <h3 class="text-base font-semibold text-parchment">Weekly Muhasabah (Self-Accounting)</h3>
+            <p class="text-xs text-mutedText mt-0.5">"Hold yourselves to account before you are held to account." — Umar ibn al-Khattab (ra)</p>
+          </div>
+          <span id="muhasabah-saved-indicator" class="text-[11px] text-amberOak opacity-0 transition-opacity">Saved</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="space-y-1.5">
+            <label class="text-xs font-semibold uppercase tracking-wider text-[#8ba386]">What went well (Alhamdulillah)</label>
+            <textarea id="ref-good" rows="4" placeholder="Where did you show discipline, consistency, and ihsan this week?" class="w-full bg-obsidian border border-olive rounded-lg p-3 text-sm text-parchment placeholder-mutedText/50 focus:outline-none focus:border-amberOak resize-none"></textarea>
+          </div>
+          <div class="space-y-1.5">
+            <label class="text-xs font-semibold uppercase tracking-wider text-amberOak">What slipped (Istighfar &amp; Fix)</label>
+            <textarea id="ref-slipped" rows="4" placeholder="Which prayer, lab session, or habit slipped? What is the concrete fix?" class="w-full bg-obsidian border border-olive rounded-lg p-3 text-sm text-parchment placeholder-mutedText/50 focus:outline-none focus:border-amberOak resize-none"></textarea>
+          </div>
+          <div class="space-y-1.5">
+            <label class="text-xs font-semibold uppercase tracking-wider text-parchment/80">Top 1 Intention (Niyyah) Next Week</label>
+            <textarea id="ref-niyyah" rows="4" placeholder="One single priority to anchor your coming week..." class="w-full bg-obsidian border border-olive rounded-lg p-3 text-sm text-parchment placeholder-mutedText/50 focus:outline-none focus:border-amberOak resize-none"></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-olive/50 py-4 px-4 text-center text-[11px] text-mutedText">
+    All data saves automatically in your browser (localStorage). Built for quiet, disciplined execution — 2027.
+  </footer>
+
+  <!-- Jumu'ah (Friday) Sunnah Modal -->
+  <div id="jumuah-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-surface border border-amberOak/60 rounded-xl max-w-md w-full p-5 space-y-4 shadow-2xl">
+      <div class="flex items-start justify-between border-b border-olive/60 pb-3">
+        <div>
+          <span class="text-[11px] uppercase tracking-widest text-amberOak font-semibold">Sayyid al-Ayyam</span>
+          <h3 class="text-lg font-semibold text-parchment mt-0.5">Jumu'ah (Friday) Sunnah Checklist</h3>
+        </div>
+        <button id="close-jumuah-btn" class="text-mutedText hover:text-parchment text-lg px-2 leading-none">&times;</button>
+      </div>
+      <div id="jumuah-list" class="space-y-2.5"></div>
+      <div class="pt-2 flex justify-end">
+        <button id="done-jumuah-btn" class="text-xs px-4 py-2 rounded-lg bg-amberOak/20 border border-amberOak/60 text-amberOak hover:bg-amberOak/30 transition font-medium">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // DATA & CONFIGURATION
+    // =========================================================================
+
+    const STORAGE_KEY = 'personal_os_2027_v1';
+
+    const NASEEHA_QUOTES = [
+      '“The believer does not waste his morning; barakah was placed in the early hours of the Ummah.”',
+      '“Purify your intention before every act—even your work, training, and study—so your Dunya becomes worship.”',
+      '“Small, guarded consistencies outlast grand bursts of enthusiasm. Protect the floor.”',
+      '“Guard the five prayers, and Allah will guard the time between them.”',
+      '“Knowledge without action is a burden; action without sincerity is dust.” — Classical admonition',
+      '“Rest is part of the discipline of a believer. Sleep early so you rise strong for Fajr.”',
+      '“Your body, your mind, and your hours are an Amanah (trust) placed in your hands.”'
+    ];
+
+    // Approximate Prishtina / Dolak seasonal prayer windows
+    const SEASON_TIMES = {
+      winter: { fajr: '05:15 AM', dhuhr: '11:45 AM', asr: '02:05 PM', maghrib: '04:15 PM', isha: '05:50 PM' },
+      spring: { fajr: '04:05 AM', dhuhr: '12:35 PM', asr: '04:15 PM', maghrib: '07:10 PM', isha: '08:50 PM' },
+      summer: { fajr: '03:15 AM', dhuhr: '12:40 PM', asr: '04:50 PM', maghrib: '08:15 PM', isha: '10:05 PM' },
+      autumn: { fajr: '05:00 AM', dhuhr: '12:25 PM', asr: '03:35 PM', maghrib: '06:00 PM', isha: '07:35 PM' }
+    };
+
+    const PRAYERS = [
+      { id: 'fajr', name: 'Fajr', sunnah: '2 rak\'at Sunnah before' },
+      { id: 'dhuhr', name: 'Dhuhr', sunnah: '4 before & 2 after' },
+      { id: 'asr', name: 'Asr', sunnah: '4 optional before' },
+      { id: 'maghrib', name: 'Maghrib', sunnah: '2 rak\'at Sunnah after' },
+      { id: 'isha', name: 'Isha', sunnah: '2 Sunnah + Witr' }
+    ];
+
+    const IBADAH_EXTRAS = [
+      { id: 'adhkar_am', title: 'Morning Adhkar (Dhikr)', note: 'After Fajr — protection & clarity' },
+      { id: 'adhkar_pm', title: 'Evening Adhkar (Dhikr)', note: 'After Asr / Maghrib — grounding' },
+      { id: 'istighfar', title: 'Night Muhasabah & Istighfar', note: 'Brief self-accounting before sleep' }
+    ];
+
+    const DUNYA_HABITS = [
+      { id: 'morning_launch', title: '05:30 AM Morning Launch', note: 'No scrolling — social media stays deleted' },
+      { id: 'work_shift', title: '6:45 AM – 4:30 PM Work Shift', note: 'Ihsan (excellence) & patience on duty' },
+      { id: 'caffeine_cutoff', title: '2:00 PM Caffeine Cutoff', note: 'Water & herbal tea only after 2 PM' },
+      { id: 'nutrition', title: 'Nutrition Foundation', note: 'Eggs/tuna, chicken & rice, dinner, post-gym shake' },
+      { id: 'training', title: 'T-Max Protocol Training', note: '4-day Upper/Lower split (Tue deadlifts) or recovery' },
+      { id: 'deep_work', title: '60–90 Min Evening Deep Work', note: 'CCNP ENCOR EVE-NG labs / Linux / Docker / Python' },
+      { id: 'night_shutdown', title: 'Night Shutdown', note: '20–30 min reading, magnesium glycinate, early sleep' }
+    ];
+
+    const RAMADAN_CHECKLIST = [
+      { id: 'suhoor', label: 'Suhoor & Hydration' },
+      { id: 'taraweeh', label: 'Taraweeh Prayer' },
+      { id: 'qadr', label: 'Last 10 Nights / Qiyam' },
+      { id: 'sadaqah', label: 'Daily Sadaqah (Charity)' },
+      { id: 'zakat_fitr', label: 'Zakat al-Fitr (Before Eid)' },
+      { id: 'quran_ramadan', label: 'Daily Quran Portion' }
+    ];
+
+    const JUMUAH_SUNNAHS = [
+      { id: 'ghusl', label: 'Ghusl (Ritual bath) & clean clothing' },
+      { id: 'kahf', label: 'Recite Surah Al-Kahf' },
+      { id: 'salawat', label: 'Abundant Salawat upon the Prophet (ﷺ)' },
+      { id: 'early', label: 'Arrive early to the Masjid for Khutbah' },
+      { id: 'dua_hour', label: 'Dua in the final hour before Maghrib' }
+    ];
+
+    const ISLAMIC_EVENTS_2027 = [
+      {
+        id: 'shaban',
+        title: "Sha'ban 1448 AH — Preparation",
+        date: 'Approx. Jan 2027',
+        advice: 'Begin ramping up Quran reading and voluntary Mondays/Thursdays fasting so Ramadan does not shock your body or study rhythm.',
+        prepNote: 'Organize EVE-NG lab schedule & stock Suhoor basics.'
+      },
+      {
+        id: 'ramadan',
+        title: 'Ramadan 1448 AH',
+        date: 'Approx. Feb 8 – Mar 9, 2027',
+        advice: 'Lower training volume to maintenance (T-Max Protocol post-Iftar). Prioritize Quran, Taraweeh, and guard your tongue and sleep.',
+        prepNote: 'Toggle Ramadan Mode above to track daily essentials.'
+      },
+      {
+        id: 'eid_fitr',
+        title: 'Eid al-Fitr (1 Shawwal)',
+        date: 'Approx. Mar 10, 2027',
+        advice: 'Pay Zakat al-Fitr before Eid prayer. Celebrate with gratitude, visit family (Silat al-Rahim), and transition smoothly back into your routine.',
+        prepNote: 'Coordinate family visits and take a well-earned rest day.'
+      },
+      {
+        id: 'dhul_hijjah',
+        title: 'First 10 Days of Dhul Hijjah & Arafah',
+        date: 'Approx. May 2027',
+        advice: 'The most beloved days for righteous deeds. Increase Dhikr (Takbir, Tahmid, Tahlil) and fast the Day of Arafah.',
+        prepNote: 'Plan Qurbani / Udhiyah and charitable giving.'
+      },
+      {
+        id: 'eid_adha',
+        title: 'Eid al-Adha (10 Dhul Hijjah)',
+        date: 'Approx. May 17, 2027',
+        advice: 'Day of sacrifice, gratitude, and strengthening family & community ties.',
+        prepNote: 'Share meat with family, neighbors, and those in need.'
+      },
+      {
+        id: 'muharram',
+        title: 'Islamic New Year (1449 AH) & Ashura',
+        date: 'Approx. Jun 2027',
+        advice: 'Reflect on your half-year progress (Jan–Jun 2027). Fast on Ashura (10th Muharram) along with the 9th or 11th.',
+        prepNote: 'Mid-year reset of your 5 Monthly Anchor lanes.'
+      },
+      {
+        id: 'rabi_awwal',
+        title: "Rabi' al-Awwal — Seerah Reflection",
+        date: 'Approx. Aug 2027',
+        advice: 'Dedicate evening reading to the Seerah (life of the Prophet ﷺ), focusing on character, resilience, and leadership.',
+        prepNote: 'Complete a Seerah chapter alongside technical reading.'
+      }
+    ];
+
+    const MONTHS_2027 = [
+      'January 2027', 'February 2027', 'March 2027', 'April 2027',
+      'May 2027', 'June 2027', 'July 2027', 'August 2027',
+      'September 2027', 'October 2027', 'November 2027', 'December 2027'
+    ];
+
+    const ANCHOR_LANES = [
+      { id: 'deen', title: 'Deen & Quran', target: 'Complete 1–2 Juz/month • Consistent Fajr & Adhkar', color: '#c49a6c' },
+      { id: 'career', title: 'Career & Tech', target: 'CCNP ENCOR 350-401 in EVE-NG • Linux / Docker / Python', color: '#6b8266' },
+      { id: 'body', title: 'Body & Discipline', target: 'Maintain ~85 kg • 16 T-Max Protocol sessions/month', color: '#8ba386' },
+      { id: 'build', title: 'Build & Environment', target: '4m × 4m bedroom renovation • Wardrobe & garage roof', color: '#9e7a52' },
+      { id: 'mind', title: 'Mind & Character', target: 'Zero social media • Finish 1 book / month', color: '#788575' }
+    ];
+
+    const WEEKLY_ROWS = [
+      { id: 'salah', label: '5 Daily Prayers' },
+      { id: 'quran', label: 'Quran Reading' },
+      { id: 'training', label: 'T-Max Training' },
+      { id: 'deepwork', label: 'ENCOR Deep Work' },
+      { id: 'sleep', label: 'Sleep / 5:30 AM' }
+    ];
+
+    // =========================================================================
+    // STATE MANAGEMENT (localStorage)
+    // =========================================================================
+
+    function getDefaultState() {
+      const monthProgress = {};
+      MONTHS_2027.forEach((m, i) => {
+        monthProgress[i] = { deen: 0, career: 0, body: 0, build: 0, mind: 0, note: '' };
+      });
+      // Give a realistic starting value for January
+      monthProgress[0] = { deen: 20, career: 25, body: 25, build: 15, mind: 20, note: 'Lock in the daily floor and prep for Ramadan.' };
+
+      const weeklyGrid = {};
+      WEEKLY_ROWS.forEach(r => {
+        weeklyGrid[r.id] = [false, false, false, false, false, false, false];
+      });
+
+      return {
+        naseehaIdx: 0,
+        activeTab: 'today',
+        season: 'winter',
+        streak: 0,
+        lastLoggedDate: '',
+        prayers: {
+          fajr: { done: false, sunnah: false },
+          dhuhr: { done: false, sunnah: false },
+          asr: { done: false, sunnah: false },
+          maghrib: { done: false, sunnah: false },
+          isha: { done: false, sunnah: false }
+        },
+        ibadahExtras: { adhkar_am: false, adhkar_pm: false, istighfar: false },
+        quran: { pages: 0, goal: 2 },
+        dunya: {
+          morning_launch: false,
+          work_shift: false,
+          caffeine_cutoff: false,
+          nutrition: false,
+          training: false,
+          deep_work: false,
+          night_shutdown: false
+        },
+        ramadanMode: false,
+        ramadanChecklist: {},
+        ramadanJuz: 0,
+        islamicPrepared: {},
+        jumuah: {},
+        selectedMonth: 0,
+        monthProgress,
+        weeklyGrid,
+        reflection: { good: '', slipped: '', niyyah: '' }
+      };
+    }
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultState();
+        const parsed = JSON.parse(raw);
+        return { ...getDefaultState(), ...parsed };
+      } catch (e) {
+        return getDefaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Ignore storage quota errors
+      }
+    }
+
+    // =========================================================================
+    // RENDER FUNCTIONS
+    // =========================================================================
+
+    function updateDateHeader() {
+      const now = new Date();
+      const opts = { weekday: 'long', year: 'numeric', month: 'short', day: 'numeric' };
+      document.getElementById('live-date-label').textContent = now.toLocaleDateString('en-GB', opts);
+    }
+
+    function renderNaseeha() {
+      document.getElementById('naseeha-text').textContent = NASEEHA_QUOTES[state.naseehaIdx % NASEEHA_QUOTES.length];
+    }
+
+    function renderTabs() {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const isActive = btn.dataset.tab === state.activeTab;
+        if (isActive) {
+          btn.classList.add('border-amberOak', 'text-amberOak', 'bg-surface/60');
+          btn.classList.remove('border-transparent', 'text-mutedText', 'hover:text-parchment');
+        } else {
+          btn.classList.remove('border-amberOak', 'text-amberOak', 'bg-surface/60');
+          btn.classList.add('border-transparent', 'text-mutedText', 'hover:text-parchment');
+        }
+      });
+
+      document.querySelectorAll('.tab-panel').forEach(panel => {
+        panel.classList.toggle('hidden', panel.id !== `tab-${state.activeTab}`);
+      });
+    }
+
+    function updateRingsAndStreak() {
+      // Deen total: 5 prayers + 3 extras + quran goal met (9 items)
+      const prayersDone = PRAYERS.filter(p => state.prayers[p.id]?.done).length;
+      const extrasDone = IBADAH_EXTRAS.filter(e => state.ibadahExtras[e.id]).length;
+      const quranMet = state.quran.pages >= state.quran.goal ? 1 : 0;
+      const deenDone = prayersDone + extrasDone + quranMet;
+      const deenTotal = PRAYERS.length + IBADAH_EXTRAS.length + 1;
+      const deenPct = Math.round((deenDone / deenTotal) * 100);
+
+      // Dunya total: 7 habits
+      const dunyaDone = DUNYA_HABITS.filter(h => state.dunya[h.id]).length;
+      const dunyaTotal = DUNYA_HABITS.length;
+      const dunyaPct = Math.round((dunyaDone / dunyaTotal) * 100);
+
+      const circumference = 2 * Math.PI * 34; // 213.628
+      document.getElementById('deen-ring').style.strokeDashoffset = circumference - (deenPct / 100) * circumference;
+      document.getElementById('dunya-ring').style.strokeDashoffset = circumference - (dunyaPct / 100) * circumference;
+
+      document.getElementById('deen-pct').textContent = `${deenPct}%`;
+      document.getElementById('deen-count').textContent = `${deenDone} / ${deenTotal} completed`;
+      document.getElementById('dunya-pct').textContent = `${dunyaPct}%`;
+      document.getElementById('dunya-count').textContent = `${dunyaDone} / ${dunyaTotal} completed`;
+
+      document.getElementById('header-streak').textContent = `${state.streak}d`;
+      document.getElementById('card-streak').textContent = `${state.streak} day${state.streak === 1 ? '' : 's'}`;
+    }
+
+    function renderPrayers() {
+      const container = document.getElementById('prayers-list');
+      const times = SEASON_TIMES[state.season] || SEASON_TIMES.winter;
+      document.getElementById('season-select').value = state.season;
+
+      container.innerHTML = PRAYERS.map(p => {
+        const ps = state.prayers[p.id] || { done: false, sunnah: false };
+        return `
+          <div class="px-5 py-3.5 flex items-center justify-between gap-3 hover:bg-surfaceHover/60 transition ${ps.done ? 'bg-amberOak/5' : ''}">
+            <label class="flex items-center gap-3.5 cursor-pointer flex-1 min-w-0">
+              <input type="checkbox" data-prayer="${p.id}" class="custom-check prayer-check" ${ps.done ? 'checked' : ''} />
+              <div class="min-w-0">
+                <p class="text-sm font-semibold ${ps.done ? 'text-amberOak' : 'text-parchment'}">${p.name}</p>
+                <p class="text-[11px] text-mutedText truncate">${p.sunnah}</p>
+              </div>
+            </label>
+            <div class="flex items-center gap-3 shrink-0">
+              <label class="flex items-center gap-1.5 text-[11px] text-mutedText cursor-pointer select-none">
+                <input type="checkbox" data-sunnah="${p.id}" class="custom-check olive-check sunnah-check !w-4 !h-4 !min-w-[1rem]" ${ps.sunnah ? 'checked' : ''} />
+                <span>Sunnah</span>
+              </label>
+              <span class="text-xs font-mono text-parchment/80 bg-obsidian border border-olive/60 px-2 py-1 rounded">
+                ${times[p.id]}
+              </span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.prayer-check').forEach(el => {
+        el.addEventListener('change', (e) => {
+          const id = e.target.dataset.prayer;
+          state.prayers[id].done = e.target.checked;
+          saveState();
+          renderPrayers();
+          updateRingsAndStreak();
+        });
+      });
+
+      container.querySelectorAll('.sunnah-check').forEach(el => {
+        el.addEventListener('change', (e) => {
+          const id = e.target.dataset.sunnah;
+          state.prayers[id].sunnah = e.target.checked;
+          saveState();
+        });
+      });
+    }
+
+    function renderQuran() {
+      const input = document.getElementById('quran-pages-input');
+      const goalSelect = document.getElementById('quran-goal-select');
+      const bar = document.getElementById('quran-progress-bar');
+      const badge = document.getElementById('quran-status-badge');
+
+      input.value = state.quran.pages;
+      goalSelect.value = String(state.quran.goal);
+
+      const pct = Math.min(100, Math.round((state.quran.pages / state.quran.goal) * 100));
+      bar.style.width = `${pct}%`;
+
+      if (state.quran.pages >= state.quran.goal) {
+        badge.textContent = 'Target Met';
+        badge.className = 'ml-auto text-[11px] px-2.5 py-0.5 rounded-full border border-amberOak/60 bg-amberOak/15 text-amberOak font-medium';
+      } else {
+        badge.textContent = `${state.quran.goal - state.quran.pages} left`;
+        badge.className = 'ml-auto text-[11px] px-2.5 py-0.5 rounded-full border border-olive text-mutedText';
+      }
+    }
+
+    function renderIbadahExtras() {
+      const container = document.getElementById('ibadah-extras-list');
+      container.innerHTML = IBADAH_EXTRAS.map(item => {
+        const checked = !!state.ibadahExtras[item.id];
+        return `
+          <label class="flex items-center gap-3 p-3 rounded-lg bg-obsidian/50 border border-olive/50 hover:border-amberOak/40 cursor-pointer transition">
+            <input type="checkbox" data-extra="${item.id}" class="custom-check extra-check" ${checked ? 'checked' : ''} />
+            <div>
+              <p class="text-sm font-medium ${checked ? 'text-amberOak line-through opacity-90' : 'text-parchment'}">${item.title}</p>
+              <p class="text-[11px] text-mutedText">${item.note}</p>
+            </div>
+          </label>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.extra-check').forEach(el => {
+        el.addEventListener('change', (e) => {
+          state.ibadahExtras[e.target.dataset.extra] = e.target.checked;
+          saveState();
+          renderIbadahExtras();
+          updateRingsAndStreak();
+        });
+      });
+    }
+
+    function renderDunya() {
+      const container = document.getElementById('dunya-list');
+      container.innerHTML = DUNYA_HABITS.map(item => {
+        const checked = !!state.dunya[item.id];
+        return `
+          <label class="px-5 py-3.5 flex items-start gap-3.5 cursor-pointer hover:bg-surfaceHover/60 transition ${checked ? 'bg-olive/10' : ''}">
+            <input type="checkbox" data-dunya="${item.id}" class="custom-check olive-check dunya-check mt-0.5" ${checked ? 'checked' : ''} />
+            <div>
+              <p class="text-sm font-medium ${checked ? 'text-[#9ab395] line-through' : 'text-parchment'}">${item.title}</p>
+              <p class="text-[11px] text-mutedText mt-0.5">${item.note}</p>
+            </div>
+          </label>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.dunya-check').forEach(el => {
+        el.addEventListener('change', (e) => {
+          state.dunya[e.target.dataset.dunya] = e.target.checked;
+          saveState();
+          renderDunya();
+          updateRingsAndStreak();
+        });
+      });
+    }
+
+    function renderIslamicCalendar() {
+      const toggle = document.getElementById('ramadan-mode-toggle');
+      const panel = document.getElementById('ramadan-panel');
+      const badge = document.getElementById('ramadan-badge');
+
+      toggle.checked = state.ramadanMode;
+      panel.classList.toggle('hidden', !state.ramadanMode);
+      badge.classList.toggle('hidden', !state.ramadanMode);
+
+      document.getElementById('khatm-juz-display').textContent = `${state.ramadanJuz} / 30`;
+
+      const ramList = document.getElementById('ramadan-checklist');
+      ramList.innerHTML = RAMADAN_CHECKLIST.map(item => {
+        const checked = !!state.ramadanChecklist[item.id];
+        return `
+          <label class="flex items-center gap-2.5 p-2.5 rounded-lg bg-obsidian/70 border border-olive/50 cursor-pointer hover:border-amberOak/40 transition">
+            <input type="checkbox" data-ram="${item.id}" class="custom-check ram-check" ${checked ? 'checked' : ''} />
+            <span class="text-xs font-medium ${checked ? 'text-amberOak' : 'text-parchment'}">${item.label}</span>
+          </label>
+        `;
+      }).join('');
+
+      ramList.querySelectorAll('.ram-check').forEach(el => {
+        el.addEventListener('change', (e) => {
+          state.ramadanChecklist[e.target.dataset.ram] = e.target.checked;
+          saveState();
+          renderIslamicCalendar();
+        });
+      });
+
+      const grid = document.getElementById('islamic-events-grid');
+      grid.innerHTML = ISLAMIC_EVENTS_2027.map(ev => {
+        const prepared = !!state.islamicPrepared[ev.id];
+        return `
+          <div class="bg-surface border ${prepared ? 'border-amberOak/60' : 'border-olive'} rounded-xl p-5 flex flex-col justify-between space-y-3">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="text-base font-semibold text-parchment">${ev.title}</h3>
+                <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-obsidian border border-olive text-amberOak shrink-0">${ev.date}</span>
+              </div>
+              <p class="text-xs text-parchment/80 mt-2 leading-relaxed">${ev.advice}</p>
+            </div>
+            <div class="pt-3 border-t border-olive/40 flex items-center justify-between gap-2">
+              <span class="text-[11px] text-mutedText italic">${ev.prepNote}</span>
+              <label class="flex items-center gap-1.5 text-xs cursor-pointer shrink-0">
+                <input type="checkbox" data-ev="${ev.id}" class="custom-check ev-check" ${prepared ? 'checked' : ''} />
+                <span class="${prepared ? 'text-amberOak font-medium' : 'text-mutedText'}">Ready</span>
+              </label>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.ev-check').forEach(el => {
+        el.addEventListener('change', (e) => {
+          state.islamicPrepared[e.target.dataset.ev] = e.target.checked;
+          saveState();
+          renderIslamicCalendar();
+        });
+      });
+    }
+
+    function renderMonthlyAnchors() {
+      const select = document.getElementById('month-select');
+      if (select.options.length === 0) {
+        MONTHS_2027.forEach((m, i) => {
+          const opt = document.createElement('option');
+          opt.value = i;
+          opt.textContent = m;
+          select.appendChild(opt);
+        });
+      }
+      select.value = state.selectedMonth;
+
+      const data = state.monthProgress[state.selectedMonth] || { deen: 0, career: 0, body: 0, build: 0, mind: 0 };
+      const grid = document.getElementById('anchors-lanes-grid');
+
+      grid.innerHTML = ANCHOR_LANES.map(lane => {
+        const val = data[lane.id] || 0;
+        return `
+          <div class="bg-surface border border-olive rounded-xl p-5 space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h3 class="text-base font-semibold text-parchment">${lane.title}</h3>
+                <p class="text-xs text-mutedText mt-0.5">${lane.target}</p>
+              </div>
+              <span class="text-sm font-bold text-amberOak shrink-0">${val}%</span>
+            </div>
+            <div class="w-full bg-obsidian h-2 rounded-full overflow-hidden">
+              <div class="h-full transition-all duration-200 rounded-full" style="width:${val}%; background-color:${lane.color}"></div>
+            </div>
+            <input type="range" min="0" max="100" step="5" value="${val}" data-lane="${lane.id}" class="w-full lane-slider" />
+          </div>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.lane-slider').forEach(slider => {
+        slider.addEventListener('input', (e) => {
+          const laneId = e.target.dataset.lane;
+          const val = parseInt(e.target.value, 10);
+          if (!state.monthProgress[state.selectedMonth]) {
+            state.monthProgress[state.selectedMonth] = { deen: 0, career: 0, body: 0, build: 0, mind: 0 };
+          }
+          state.monthProgress[state.selectedMonth][laneId] = val;
+          saveState();
+          renderMonthlyAnchors();
+        });
+      });
+    }
+
+    function renderWeeklyGrid() {
+      const tbody = document.getElementById('weekly-grid-body');
+      tbody.innerHTML = WEEKLY_ROWS.map(row => {
+        const days = state.weeklyGrid[row.id] || [false, false, false, false, false, false, false];
+        const score = days.filter(Boolean).length;
+        const cells = days.map((done, dIdx) => `
+          <td class="py-3 px-2 text-center">
+            <button data-row="${row.id}" data-day="${dIdx}" class="week-cell w-7 h-7 rounded-md border transition inline-flex items-center justify-center ${
+              done
+                ? 'bg-amberOak border-amberOak text-obsidian font-bold'
+                : 'bg-obsidian border-olive/70 text-transparent hover:border-amberOak/60'
+            }">
+              &#10003;
+            </button>
+          </td>
+        `).join('');
+
+        return `
+          <tr class="hover:bg-surfaceHover/40 transition">
+            <td class="py-3 px-4 font-medium text-parchment">${row.label}</td>
+            ${cells}
+            <td class="py-3 px-4 text-right font-semibold ${score >= 6 ? 'text-amberOak' : 'text-mutedText'}">${score}/7</td>
+          </tr>
+        `;
+      }).join('');
+
+      tbody.querySelectorAll('.week-cell').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const r = e.currentTarget.dataset.row;
+          const d = parseInt(e.currentTarget.dataset.day, 10);
+          state.weeklyGrid[r][d] = !state.weeklyGrid[r][d];
+          saveState();
+          renderWeeklyGrid();
+        });
+      });
+
+      // Populate reflection textareas
+      document.getElementById('ref-good').value = state.reflection.good || '';
+      document.getElementById('ref-slipped').value = state.reflection.slipped || '';
+      document.getElementById('ref-niyyah').value = state.reflection.niyyah || '';
+    }
+
+    function renderJumuahModal() {
+      const container = document.getElementById('jumuah-list');
+      container.innerHTML = JUMUAH_SUNNAHS.map(item => {
+        const checked = !!state.jumuah[item.id];
+        return `
+          <label class="flex items-center gap-3 p-3 rounded-lg bg-obsidian/70 border border-olive/50 cursor-pointer hover:border-amberOak/50 transition">
+            <input type="checkbox" data-jum="${item.id}" class="custom-check jum-check" ${checked ? 'checked' : ''} />
+            <span class="text-sm ${checked ? 'text-amberOak line-through' : 'text-parchment'}">${item.label}</span>
+          </label>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.jum-check').forEach(el => {
+        el.addEventListener('change', (e) => {
+          state.jumuah[e.target.dataset.jum] = e.target.checked;
+          saveState();
+          renderJumuahModal();
+        });
+      });
+    }
+
+    // =========================================================================
+    // EVENT LISTENERS & INITIALIZATION
+    // =========================================================================
+
+    function bindEvents() {
+      // Naseeha next button
+      document.getElementById('next-naseeha-btn').addEventListener('click', () => {
+        state.naseehaIdx = (state.naseehaIdx + 1) % NASEEHA_QUOTES.length;
+        saveState();
+        renderNaseeha();
+      });
+
+      // Tab buttons
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeTab = btn.dataset.tab;
+          saveState();
+          renderTabs();
+        });
+      });
+
+      // Season selector
+      document.getElementById('season-select').addEventListener('change', (e) => {
+        state.season = e.target.value;
+        saveState();
+        renderPrayers();
+      });
+
+      // Quran controls
+      document.getElementById('quran-goal-select').addEventListener('change', (e) => {
+        state.quran.goal = parseInt(e.target.value, 10);
+        saveState();
+        renderQuran();
+        updateRingsAndStreak();
+      });
+      document.getElementById('quran-minus').addEventListener('click', () => {
+        state.quran.pages = Math.max(0, state.quran.pages - 1);
+        saveState();
+        renderQuran();
+        updateRingsAndStreak();
+      });
+      document.getElementById('quran-plus').addEventListener('click', () => {
+        state.quran.pages = Math.min(604, state.quran.pages + 1);
+        saveState();
+        renderQuran();
+        updateRingsAndStreak();
+      });
+      document.getElementById('quran-pages-input').addEventListener('change', (e) => {
+        const v = parseInt(e.target.value, 10);
+        state.quran.pages = isNaN(v) ? 0 : Math.max(0, Math.min(604, v));
+        saveState();
+        renderQuran();
+        updateRingsAndStreak();
+      });
+
+      // Log day to streak
+      document.getElementById('complete-day-btn').addEventListener('click', () => {
+        const todayStr = new Date().toISOString().slice(0, 10);
+        if (state.lastLoggedDate !== todayStr) {
+          state.streak += 1;
+          state.lastLoggedDate = todayStr;
+          saveState();
+          updateRingsAndStreak();
+        }
+      });
+
+      // Reset today checkboxes
+      document.getElementById('reset-today-btn').addEventListener('click', () => {
+        PRAYERS.forEach(p => { state.prayers[p.id] = { done: false, sunnah: false }; });
+        IBADAH_EXTRAS.forEach(e => { state.ibadahExtras[e.id] = false; });
+        DUNYA_HABITS.forEach(h => { state.dunya[h.id] = false; });
+        state.quran.pages = 0;
+        saveState();
+        renderPrayers();
+        renderQuran();
+        renderIbadahExtras();
+        renderDunya();
+        updateRingsAndStreak();
+      });
+
+      // Ramadan mode toggle & Juz tracker
+      document.getElementById('ramadan-mode-toggle').addEventListener('change', (e) => {
+        state.ramadanMode = e.target.checked;
+        saveState();
+        renderIslamicCalendar();
+      });
+      document.getElementById('juz-minus').addEventListener('click', () => {
+        state.ramadanJuz = Math.max(0, state.ramadanJuz - 1);
+        saveState();
+        renderIslamicCalendar();
+      });
+      document.getElementById('juz-plus').addEventListener('click', () => {
+        state.ramadanJuz = Math.min(30, state.ramadanJuz + 1);
+        saveState();
+        renderIslamicCalendar();
+      });
+
+      // Month selector
+      document.getElementById('month-select').addEventListener('change', (e) => {
+        state.selectedMonth = parseInt(e.target.value, 10);
+        saveState();
+        renderMonthlyAnchors();
+      });
+
+      // Clear week grid
+      document.getElementById('clear-week-btn').addEventListener('click', () => {
+        WEEKLY_ROWS.forEach(r => { state.weeklyGrid[r.id] = [false, false, false, false, false, false, false]; });
+        saveState();
+        renderWeeklyGrid();
+      });
+
+      // Reflection autosave
+      let saveTimer;
+      ['ref-good', 'ref-slipped', 'ref-niyyah'].forEach(id => {
+        document.getElementById(id).addEventListener('input', () => {
+          state.reflection.good = document.getElementById('ref-good').value;
+          state.reflection.slipped = document.getElementById('ref-slipped').value;
+          state.reflection.niyyah = document.getElementById('ref-niyyah').value;
+          saveState();
+          const ind = document.getElementById('muhasabah-saved-indicator');
+          ind.classList.remove('opacity-0');
+          clearTimeout(saveTimer);
+          saveTimer = setTimeout(() => ind.classList.add('opacity-0'), 1400);
+        });
+      });
+
+      // Jumu'ah modal controls
+      const modal = document.getElementById('jumuah-modal');
+      document.getElementById('jumuah-toggle-btn').addEventListener('click', () => {
+        renderJumuahModal();
+        modal.classList.remove('hidden');
+      });
+      ['close-jumuah-btn', 'done-jumuah-btn'].forEach(id => {
+        document.getElementById(id).addEventListener('click', () => modal.classList.add('hidden'));
+      });
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) modal.classList.add('hidden');
+      });
+    }
+
+    function init() {
+      updateDateHeader();
+      renderNaseeha();
+      renderTabs();
+      renderPrayers();
+      renderQuran();
+      renderIbadahExtras();
+      renderDunya();
+      renderIslamicCalendar();
+      renderMonthlyAnchors();
+      renderWeeklyGrid();
+      updateRingsAndStreak();
+      bindEvents();
+    }
+
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
